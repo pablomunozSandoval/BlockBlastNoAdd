@@ -27,9 +27,28 @@ data class GameSave(
 object GameCatalog {
     val freeItems = setOf("zap1", "zap2")
     val shapes = listOf(
-        "1", "11", "1|1", "111", "1|1|1", "11|11", "11|10", "11|01", "10|11", "01|11",
-        "1111", "1|1|1|1", "111|010", "010|111", "111|100", "111|001", "110|011", "011|110",
-        "111|111", "111|111|111"
+        // --- Nivel S (Básicas y muy útiles) ---
+        "1|1",           // Barra vertical de 2 (Celeste)
+        "1|1|1",         // Barra vertical de 3 (Morada)
+
+        // --- Nivel A (Clásicas) ---
+        "11|11",         // Cuadrado 2x2 (Naranja)
+        "1|1|1|1",       // Barra vertical de 4 (Azul)
+
+        // --- Nivel B (Formas intermedias y diagonales) ---
+        "01|10",         // Diagonal de 2 (Amarilla)
+        "10|10|11",      // L vertical de 3x2 (Roja)
+        "110|011",       // Z horizontal (Azul claro)
+        "010|111",       // T invertida (Verde)
+
+        // --- Nivel C (Grandes y de mayor reto) ---
+        "111|001|001",   // Esquina grande 3x3 (Roja)
+        "1|1|1|1|1",     // Barra vertical de 5 (Amarilla)
+        "11|11|11",      // Rectángulo 3x2 (Naranja)
+        "111|111|111",   // Cuadrado grande 3x3 (Amarillo)
+
+        // --- Nivel D (Especial) ---
+        "001|010|100"    // Diagonal de 3 (Amarilla)
     )
 
     val colors = listOf(
@@ -76,14 +95,14 @@ object GameCatalog {
         ClothingItem("polArcoiris", "top", "Polera arcoíris", Color(0xFFB39DDB), R.drawable.cloth_rainbow_tee),
         ClothingItem("pant1", "abajo", "Pantalón 1", Color(0xFF5C85B8), R.drawable.pants_1),
         ClothingItem("pant2", "abajo", "Pantalón 2", Color(0xFF7C52C7), R.drawable.pants_2),
-        ClothingItem("zap1", "pies", "Zapatillas estrella", Color(0xFFFFC1DA), R.drawable.shoes_1),
-        ClothingItem("zap2", "pies", "Zapatillas celestes", Color(0xFF6EC6FF), R.drawable.shoes_2),
-        ClothingItem("zap3", "pies", "Zapatillas arcoíris", Color(0xFF9B6BFF), R.drawable.shoes_3),
-        ClothingItem("zap4", "pies", "Zapatillas altas", Color(0xFF55506A), R.drawable.shoes_4),
+        ClothingItem("zap1", "pies", "Zapatillas rosa", Color(0xFFFFC1DA), R.drawable.shoes_1),
+        ClothingItem("zap2", "pies", "Zapatillas negras", Color(0xFF6EC6FF), R.drawable.shoes_2),
+        ClothingItem("zap3", "pies", "Zapatillas celeste", Color(0xFF9B6BFF), R.drawable.shoes_3),
+        ClothingItem("zap4", "pies", "Zapatillas rojas", Color(0xFF55506A), R.drawable.shoes_4),
         ClothingItem("gorroNegro", "hair", "Gorro negro", Color(0xFF3B3B3F), R.drawable.hat_kuro),
         // ...la prenda anterior, terminada en coma
-        ClothingItem("gorroNegro", "cabeza", "Gorro negro", Color(0xFF3B3B3F), R.drawable.hat_kuro),
-        ClothingItem("gorroBlanco", "cabeza", "Gorro blanco", Color(0xFFBFE6FF), R.drawable.hat_cina)
+        ClothingItem("gorroNegro", "cabeza", "Gorro Kuromi", Color(0xFF3B3B3F), R.drawable.hat_kuro),
+        ClothingItem("gorroBlanco", "cabeza", "Gorro Cinnamon", Color(0xFFBFE6FF), R.drawable.hat_cina)
        // <- aquí se cierra items
     )
 

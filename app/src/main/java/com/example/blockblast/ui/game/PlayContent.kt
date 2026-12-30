@@ -1,7 +1,6 @@
 package com.example.blockblast.ui.game
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -10,7 +9,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -22,6 +20,12 @@ import com.example.blockblast.audio.SoundEffects
 import com.example.blockblast.model.GameSave
 import com.example.blockblast.ui.theme.SkinId
 import com.example.blockblast.ui.theme.LocalAppSkin
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.drag
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import kotlinx.coroutines.withTimeoutOrNull
 
 
 @Composable
@@ -40,8 +44,10 @@ internal fun PlayContent(
         Spacer(Modifier.height(20.dp))
         PieceTray(game, onDrop)
         Spacer(Modifier.height(12.dp))
+
         OutlinedButton(onClick = { SoundEffects.click(); game.restart() }) {
             Text("Reiniciar tablero")
+
         }
         OutlinedButton(
             onClick = { SoundEffects.click(); onCycleSkin() },
@@ -128,45 +134,96 @@ private fun Board(game: GameState) {
     }
 }
 
+
+
+
 @Composable
 private fun PieceTray(game: GameState, onDrop: () -> Unit) {
     val liftPx = with(LocalDensity.current) { 78.dp.toPx() }
     val currentOnDrop by rememberUpdatedState(onDrop)
+    val skin = LocalAppSkin.current
+    val haptic = LocalHapticFeedback.current
 
     Row(
-        Modifier.fillMaxWidth().height(110.dp).clip(RoundedCornerShape(16.dp))
-            .background(Color(0xFFEDE6F8)).padding(8.dp),
+        Modifier
+            .fillMaxWidth()
+            .height(110.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(skin.trayBg)
+            .padding(8.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
         game.pieces.forEachIndexed { index, piece ->
             var origin by remember { mutableStateOf(Offset.Zero) }
             Box(
-                Modifier.weight(1f).fillMaxHeight()
+                Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
                     .onGloballyPositioned { origin = it.boundsInWindow().topLeft }
                     .pointerInput(piece, index, game.grid) {
                         if (piece == null) return@pointerInput
-                        detectDragGestures(
-                            onDragStart = { start ->
-                                val pos = origin + start
-                                game.drag =
-                                    DragState(index, piece, pos, game.cellFor(pos, piece, liftPx))
-                            },
-                            onDrag = { change, _ ->
-                                change.consume()
-                                val pos = origin + change.position
-                                game.drag = game.drag?.copy(
-                                    pointerWindowPos = pos,
-                                    hoverCell = game.cellFor(pos, piece, liftPx)
+
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            var isDragging = false
+                            var dragStartPos = down.position
+
+                            // Si mantiene el dedo quieto 350ms, gira; si lo mueve antes, arrastra
+                            val longPressTriggered = withTimeoutOrNull(350L) {
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    val change = event.changes.firstOrNull() ?: break
+                                    if (!change.pressed) break
+
+                                    val distance = (change.position - down.position).getDistance()
+                                    if (distance > viewConfiguration.touchSlop) {
+                                        isDragging = true
+                                        dragStartPos = change.position
+                                        change.consume()
+                                        break
+                                    }
+                                }
+                            } == null
+
+                            if (longPressTriggered && !isDragging) {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                SoundEffects.click()
+                                game.rotatePieceAt(index)
+                                return@awaitEachGesture
+                            }
+
+                            if (isDragging) {
+                                val startWindowPos = origin + dragStartPos
+                                game.drag = DragState(
+                                    index,
+                                    piece,
+                                    startWindowPos,
+                                    game.cellFor(startWindowPos, piece, liftPx)
                                 )
-                            },
-                            onDragEnd = { currentOnDrop() },
-                            onDragCancel = { game.drag = null }
-                        )
+
+                                val completed = drag(down.id) { change ->
+                                    change.consume()
+                                    val pos = origin + change.position
+                                    game.drag = game.drag?.copy(
+                                        pointerWindowPos = pos,
+                                        hoverCell = game.cellFor(pos, piece, liftPx)
+                                    )
+                                }
+
+                                if (completed) {
+                                    currentOnDrop()
+                                } else {
+                                    game.drag = null
+                                }
+                            }
+                        }
                     },
                 contentAlignment = Alignment.Center
             ) {
-                if (piece != null && game.drag?.pieceIndex != index) PiecePreview(piece, 18.dp)
+                if (piece != null && game.drag?.pieceIndex != index) {
+                    PiecePreview(piece, 18.dp)
+                }
             }
         }
     }

@@ -92,23 +92,41 @@ internal fun BoxScope.ComboBanner(game: GameState) {
 
 @Composable
 internal fun GameDialogs(game: GameState, onGoToCloset: () -> Unit) {
+    val skin = LocalAppSkin.current
     val reward = game.unlocked.firstOrNull()
+
     if (reward != null) {
         AlertDialog(
             onDismissRequest = {},
+            containerColor = skin.surface,
+            titleContentColor = skin.textPrimary,
+            textContentColor = skin.textMuted,
             title = { Text("¡Reto completado!") },
             text = { Text("Desbloqueaste una nueva prenda: ${reward.label}") },
             confirmButton = {
-                Button(onClick = { SoundEffects.click(); game.unlocked = game.unlocked.drop(1) }) {
+                Button(
+                    onClick = { SoundEffects.click(); game.unlocked = game.unlocked.drop(1) },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = skin.accent,
+                        contentColor = skin.surface
+                    )
+                ) {
                     Text("Seguir jugando")
                 }
             },
             dismissButton = {
-                TextButton(onClick = {
-                    SoundEffects.click()
-                    game.unlocked = emptyList()
-                    onGoToCloset()
-                }) { Text("Ir al vestidor") }
+                TextButton(
+                    onClick = {
+                        SoundEffects.click()
+                        game.unlocked = emptyList()
+                        onGoToCloset()
+                    },
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = skin.textPrimary
+                    )
+                ) {
+                    Text("Ir al vestidor")
+                }
             }
         )
     }
@@ -117,10 +135,21 @@ internal fun GameDialogs(game: GameState, onGoToCloset: () -> Unit) {
         val combo = String.format(java.util.Locale.US, "%.1f", multiplicadorDe(game.maxCombo))
         AlertDialog(
             onDismissRequest = {},
+            containerColor = skin.surface,
+            titleContentColor = skin.textPrimary,
+            textContentColor = skin.textMuted,
             title = { Text("Sin movimientos") },
             text = { Text("Llegaste a ${game.score} puntos  •  Líneas: ${game.totalLines}  •  Combo máx: x$combo") },
             confirmButton = {
-                Button(onClick = { SoundEffects.click(); game.restart() }) { Text("Reintentar") }
+                Button(
+                    onClick = { SoundEffects.click(); game.restart() },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = skin.accent,
+                        contentColor = skin.surface
+                    )
+                ) {
+                    Text("Reintentar")
+                }
             }
         )
     }

@@ -17,7 +17,6 @@ import androidx.compose.ui.unit.dp
 import com.example.blockblast.audio.SoundEffects
 import com.example.blockblast.model.GameCatalog
 import com.example.blockblast.model.GameSave
-import com.example.blockblast.ui.game.*
 import com.example.blockblast.ui.game.ComboBanner
 import com.example.blockblast.ui.game.DragGhost
 import com.example.blockblast.ui.game.GameDialogs
@@ -32,18 +31,18 @@ private enum class ScreenTab { PLAY, CLOSET }
 @Composable
 fun GameScreen(
     save: GameSave,
-    currentSkin: SkinId = SkinId.CINNAMOROLL,
+    currentSkin: SkinId = SkinId.CINNAMON,
     onCycleSkin: () -> Unit = {},
     onSaveChanged: (GameSave) -> Unit,
+
     dollContent: @Composable (GameSave, (String) -> Unit) -> Unit = { currentSave, onSelectWho ->
         DollView(save = currentSave, onSelectWho = onSelectWho)
     }
 ) {
     val skin = LocalAppSkin.current
     var tab by remember { mutableStateOf(ScreenTab.PLAY) }
-    val game = remember { _root_ide_package_.com.example.blockblast.ui.game.GameState() }
+    val game = remember { com.example.blockblast.ui.game.GameState() }
     var rootOrigin by remember { mutableStateOf(Offset.Zero) }
-
     fun openTab(newTab: ScreenTab) {
         SoundEffects.click()
         tab = newTab
@@ -56,12 +55,17 @@ fun GameScreen(
             .onGloballyPositioned { rootOrigin = it.boundsInWindow().topLeft }
     ) {
         Column(
-            Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                    .background(skin.trayBg).padding(4.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(skin.trayBg)
+                    .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 TabButton("Jugar", tab == ScreenTab.PLAY, Modifier.weight(1f)) {
@@ -83,6 +87,7 @@ fun GameScreen(
                         save = save,
                         currentSkin = currentSkin,
                         onCycleSkin = onCycleSkin,
+
                         onDrop = { game.tryDrop(save)?.let(onSaveChanged) }
                     )
                 } else {
@@ -122,7 +127,7 @@ private fun TabButton(text: String, selected: Boolean, modifier: Modifier, onCli
     ) {
         Box(contentAlignment = Alignment.Center) {
             Text(
-                text,
+                text = text,
                 style = MaterialTheme.typography.labelLarge,
                 color = if (selected) skin.textPrimary else skin.textMuted,
                 maxLines = 1

@@ -11,6 +11,7 @@ import com.example.blockblast.model.GameSave
 import com.example.blockblast.model.Piece
 import kotlin.math.floor
 import kotlin.math.roundToInt
+import com.example.blockblast.audio.BackgroundMusic
 
 internal enum class ChallengeMetric { SCORE, LINES_CLEARED, MAX_COMBO, WINS_OR_ROUNDS }
 
@@ -78,6 +79,7 @@ internal class GameState {
         unlocked = emptyList()
         drag = null
         gameOver = false
+        BackgroundMusic.playRandomTrack()
     }
 
     fun valueFor(metric: ChallengeMetric, save: GameSave): Int = when (metric) {
@@ -85,6 +87,25 @@ internal class GameState {
         ChallengeMetric.LINES_CLEARED -> totalLines
         ChallengeMetric.MAX_COMBO -> maxCombo
         ChallengeMetric.WINS_OR_ROUNDS -> save.wins
+    }
+
+    fun rotatePieceAt(index: Int) {
+        val current = pieces.getOrNull(index) ?: return
+        val rotatedMatrix = BoardEngine.rotateRight(current.matrix)
+        pieces = pieces.toMutableList().apply {
+            this[index] = current.copy(matrix = rotatedMatrix)
+        }
+        // Recalcula gameOver por si al girar la pieza ahora sí cabe en el tablero
+        gameOver = pieces.none { it != null && anyRotationFits(grid, it.matrix) }
+    }
+
+    private fun anyRotationFits(grid: Array<Array<androidx.compose.ui.graphics.Color?>>, matrix: List<String>): Boolean {
+        var current = matrix
+        repeat(4) {
+            if (BoardEngine.anyFit(grid, current)) return true
+            current = BoardEngine.rotateRight(current)
+        }
+        return false
     }
 
     fun cellFor(pos: Offset, piece: Piece, liftPx: Float): Pair<Int, Int>? {
@@ -130,6 +151,7 @@ internal class GameState {
         if (result.clearedLines > 0) {
             totalLines += result.clearedLines
             comboStreak += result.clearedLines // cada línea suma a la racha
+            BackgroundMusic.updateSpeedForStreak(comboStreak)
             maxCombo = maxOf(maxCombo, comboStreak)
             val multiplicador = multiplicadorDe(comboStreak)
             score += (result.clearedLines * PUNTOS_POR_LINEA * multiplicador).roundToInt()
@@ -143,6 +165,7 @@ internal class GameState {
             comboEventId += 1
         } else {
             comboStreak = 0
+            BackgroundMusic.resetSpeed()
         }
 
         var own = save.own
@@ -160,13 +183,19 @@ internal class GameState {
         val next = pieces.toMutableList()
         next[state.pieceIndex] = null
         pieces = if (next.all { it == null }) BoardEngine.dealPieces(grid) else next
-        gameOver = pieces.none { it != null && BoardEngine.anyFit(grid, it.matrix) }
+
+        // Solo es Game Over si ninguna ficha restante cabe ni siquiera girándola
+        gameOver = pieces.none { it != null && anyRotationFits(grid, it.matrix) }
 
         // Un solo sonido por jugada, el más importante
         when {
             rewards.isNotEmpty() -> SoundEffects.win()
             gameOver -> SoundEffects.gameOver()
-            result.clearedLines > 0 -> SoundEffects.clearLine()
+            result.clearedLines > 0 -> SoundEffects.playClear(
+                lines = result.clearedLines,
+                combo = comboStreak,
+                isAllClear = result.isAllClear
+            )
             else -> SoundEffects.place()
         }
 

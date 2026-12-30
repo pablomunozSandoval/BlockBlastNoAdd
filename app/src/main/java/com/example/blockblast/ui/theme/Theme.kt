@@ -28,23 +28,13 @@ data class AppSkin(
 )
 
 
-val CinnamorollSkin = AppSkin(
-    background = Color(0xFFF7FBFF),
-    surface = Color(0xFFFFFFFF),
-    trayBg = Color(0xFFDCEEFF),
-    accent = Color(0xFF7CC4FA),
-    accentWarm = Color(0xFFF4B886),
-    boardBg = Color(0xFF243447),
-    cellEmpty = Color(0xFF344A63),
-    textPrimary = Color(0xFF2B3A4A),
-    textMuted = Color(0xFF647D96)
-)
 
-val LocalAppSkin = staticCompositionLocalOf { CinnamorollSkin }
+
+val LocalAppSkin = staticCompositionLocalOf { CinnamonSkin }
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF7CC4FA),
-    secondary = Color(0xFFF4B886),
-    tertiary = Color(0xFF9BC5E8),
+    primary = Color(0xFF44B1FF),
+    secondary = Color(0xFFF6A96D),
+    tertiary = Color(0xFF76ABE5),
     background = Color(0xFF121822),
     surface = Color(0xFF1B2432),
     onPrimary = Color(0xFF102436),
@@ -54,7 +44,7 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF7CC4FA),
+    primary = Color(0xFF4BA8FF),
     onPrimary = Color(0xFF102436),
     secondary = Color(0xFFF4B886),
     onSecondary = Color(0xFF2E1D10),
@@ -76,31 +66,43 @@ val DarkSkin = AppSkin(
     textMuted = Color(0xFF93AAC2)
 )
 
-val ClassicSkin = AppSkin(
-    background = Color(0xFFFAF7FF),
-    surface = Color(0xFFFFFFFF),
-    trayBg = Color(0xFFEBE4F7),
-    accent = Color(0xFFFF6FA5),
-    accentWarm = Color(0xFFB388EB),
-    boardBg = Color(0xFF2A2438),
-    cellEmpty = Color(0xFF3E3552),
-    textPrimary = Color(0xFF2D2645),
-    textMuted = Color(0xFF6B5F8A)
+val BlockBlast = AppSkin(
+    background = Color(0xFF1E90FF),   // Azul eléctrico intenso
+    surface = Color(0xFFFFFFFF),      // Blanco puro (pestaña seleccionada)
+    trayBg = Color(0xFF1565C0),       // Azul cobalto oscuro (barra y pestaña no seleccionada)
+    accent = Color(0xFFFFFFFF),       // Blanco puro para iconos/marcador sobre background
+    accentWarm = Color(0xFFFFC107),   // Dorado intenso estilo corona
+    boardBg = Color(0xFF101D33),      // Azul medianoche para el tablero
+    cellEmpty = Color(0xFF1B2F4F),    // Celdas vacías
+    textPrimary = Color(0xFF0F1C2E),  // Azul tinta oscuro -> se lee perfecto sobre surface blanco
+    textMuted = Color(0xFFE3F2FD)     // Blanco azulado muy claro -> resalta sobre trayBg azul oscuro
 )
+val CinnamonSkin = AppSkin(
+    background = Color(0xFF6CCBFF),   // Celeste cielo principal
+    surface = Color(0xFFFFFFFF),      // Blanco puro
+    trayBg = Color(0xFFD6EAFF),       // Celeste suave para la barra
+    accent = Color(0xFF1D63B8),       // Azul intenso para bordes e iconos
+    accentWarm = Color(0xFFFFB7C5),   // Rosa mejillas
+    boardBg = Color(0xFF5A9BD5),      // Tablero azul medio
+    cellEmpty = Color(0xFF344A63),    // Celda vacía
+    textPrimary = Color(0xFF0A1D37),  // Azul marino casi negro (máximo contraste)
+    textMuted = Color(0xFF163A63)     // Azul marino oscuro (se lee nítido incluso sobre celeste)
+)
+
 val SkinId.isDark: Boolean
     get() = this == SkinId.DARK
 
 enum class SkinId(val label: String, val skin: AppSkin) {
-    CINNAMOROLL("Cinnamoroll", CinnamorollSkin),
-    CLASSIC("Clásica", ClassicSkin),
+    CINNAMON("Cinnamonroll", CinnamonSkin),
+    CLASSIC("Clásica", BlockBlast),
     DARK("Dark", DarkSkin)
 }
 
 
 @Composable
 fun BlockBlastTheme(
-    skinId: SkinId = SkinId.CINNAMOROLL,
-    darkTheme: Boolean = skinId == SkinId.DARK || isSystemInDarkTheme(),
+    skinId: SkinId = SkinId.CINNAMON,
+    darkTheme: Boolean = skinId == SkinId.DARK,
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

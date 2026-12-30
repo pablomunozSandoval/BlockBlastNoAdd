@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.example.blockblast.audio.BackgroundMusic
 import com.example.blockblast.audio.SoundEffects
 import com.example.blockblast.data.GameStorage
 import com.example.blockblast.ui.GameScreen
@@ -25,10 +26,13 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        SoundEffects.init(this)
+        BackgroundMusic.init(this)
+        volumeControlStream = AudioManager.STREAM_MUSIC
+
         setContent {
-            SoundEffects.init(this)
-            volumeControlStream = AudioManager.STREAM_MUSIC
-            var skinId by remember { mutableStateOf(SkinId.CINNAMOROLL) }
+            var skinId by remember { mutableStateOf(SkinId.CINNAMON) }
             val cycleSkin: () -> Unit = {
                 val all = SkinId.entries
                 skinId = all[(all.indexOf(skinId) + 1) % all.size]
@@ -61,6 +65,23 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        BackgroundMusic.resume()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        BackgroundMusic.pause()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (isFinishing) {
+            BackgroundMusic.release()
         }
     }
 }
