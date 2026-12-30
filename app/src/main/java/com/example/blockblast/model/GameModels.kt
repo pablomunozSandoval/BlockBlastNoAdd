@@ -11,7 +11,7 @@ data class Piece(
 
 data class ClothingItem(
     val id: String,
-    val group: String, // "top", "abajo", "pies", "cabeza", "extra"
+    val group: String, // ropa: "top", "abajo", "pies", "cabeza", "extra" · apariencia: "base", "eyes", "mouth", "hair"
     val label: String,
     val color: Color,
     @DrawableRes val drawableRes: Int
@@ -25,6 +25,7 @@ data class GameSave(
 )
 
 object GameCatalog {
+    val freeItems = setOf("zap1", "zap2")
     val shapes = listOf(
         "1", "11", "1|1", "111", "1|1|1", "11|11", "11|10", "11|01", "10|11", "01|11",
         "1111", "1|1|1|1", "111|010", "010|111", "111|100", "111|001", "110|011", "011|110",
@@ -36,6 +37,26 @@ object GameCatalog {
         Color(0xFF3FA9F5), Color(0xFF9B6BFF), Color(0xFFFF7A45)
     )
 
+    // APARIENCIA: siempre disponible. Para agregar una imagen, agrega una línea.
+    // La primera de cada grupo es la que se usa al comienzo.
+    val looks = listOf(
+        look("base_1", "base", "Base 1", R.drawable.base_1),
+        look("base_2", "base", "Base 2", R.drawable.base_2),
+        look("eyes_1", "eyes", "Ojos 1", R.drawable.eyes_1),
+        look("eyes_2", "eyes", "Ojos 2", R.drawable.eyes_2),
+        look("eyes_3", "eyes", "Ojos 3", R.drawable.eyes_3),
+        look("eyes_4", "eyes", "Ojos 4", R.drawable.eyes_4),
+        look("eyes_5", "eyes", "Ojos 5", R.drawable.eyes_5),
+        look("eyes_6", "eyes", "Ojos 6", R.drawable.eyes_6),
+
+        // look("mouth_1", "mouth", "Boca 1", R.drawable.mouth_1),
+        look("hair_1", "hair", "Peinado 1", R.drawable.hair_1),
+        look("hair_2", "hair", "Peinado 2", R.drawable.hair_2),
+        look("hair_3", "hair", "Peinado 3", R.drawable.hair_3),
+        look("hair_4", "hair", "Peinado 4", R.drawable.hair_4)
+    )
+
+    // ROPA: se gana con retos.
     val items = listOf(
         ClothingItem("vMenta", "top", "Vestido menta", Color(0xFFA8E6CF), R.drawable.cloth_mint_dress),
         ClothingItem("polCeleste", "top", "Polera celeste", Color(0xFF6EC6FF), R.drawable.cloth_sky_tee),
@@ -52,6 +73,19 @@ object GameCatalog {
         ClothingItem("polOscura", "top", "Polera oscura", Color(0xFF343A40), R.drawable.cloth_dark_tee),
         ClothingItem("vAmarillo", "top", "Vestido amarillo", Color(0xFFFFC531), R.drawable.cloth_gold_dress),
         ClothingItem("vPastel", "top", "Vestido pastel", Color(0xFFD7B9FF), R.drawable.cloth_pastel_dress),
-        ClothingItem("polArcoiris", "top", "Polera arcoíris", Color(0xFFB39DDB), R.drawable.cloth_rainbow_tee)
+        ClothingItem("polArcoiris", "top", "Polera arcoíris", Color(0xFFB39DDB), R.drawable.cloth_rainbow_tee),
+        ClothingItem("pant1", "abajo", "Pantalón 1", Color(0xFF5C85B8), R.drawable.pants_1),
+        ClothingItem("pant2", "abajo", "Pantalón 2", Color(0xFF7C52C7), R.drawable.pants_2),
+        ClothingItem("dress1", "top", "Vestido nuevo 1", Color(0xFFFF8FAB), R.drawable.dress_1),
+        ClothingItem("dress2", "top", "Vestido nuevo 2", Color(0xFF9B6BFF), R.drawable.dress_2),
+        ClothingItem("zap1", "pies", "Zapatillas estrella", Color(0xFFFFC1DA), R.drawable.shoes_1),
+        ClothingItem("zap2", "pies", "Zapatillas celestes", Color(0xFF6EC6FF), R.drawable.shoes_2),
+        ClothingItem("zap3", "pies", "Zapatillas arcoíris", Color(0xFF9B6BFF), R.drawable.shoes_3),
+        ClothingItem("zap4", "pies", "Zapatillas altas", Color(0xFF55506A), R.drawable.shoes_4),
+        ClothingItem("gorroNegro", "hair", "Gorro negro", Color(0xFF3B3B3F), R.drawable.hat_kuro),
+        ClothingItem("gorroBlanco", "hair", "Gorro blanco", Color(0xFFBFE6FF), R.drawable.hat_cina)
     )
+
+    private fun look(id: String, group: String, label: String, @DrawableRes res: Int) =
+        ClothingItem(id, group, label, Color(0xFF9B6BFF), res)
 }

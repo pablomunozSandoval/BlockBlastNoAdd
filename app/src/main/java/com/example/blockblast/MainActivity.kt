@@ -17,9 +17,9 @@ import androidx.compose.ui.Modifier
 import com.example.blockblast.audio.SoundEffects
 import com.example.blockblast.data.GameStorage
 import com.example.blockblast.ui.GameScreen
-import com.example.blockblast.ui.theme.theme.BlockBlastTheme
-import com.example.blockblast.ui.theme.wardrobe.DollView
-import com.example.blockblast.ui.theme.theme.SkinId
+import com.example.blockblast.ui.theme.BlockBlastTheme
+import com.example.blockblast.ui.wardrobe.DollView
+import com.example.blockblast.ui.theme.SkinId
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
