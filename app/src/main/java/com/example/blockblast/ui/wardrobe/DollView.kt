@@ -35,6 +35,11 @@ fun DollView(
             .background(Color(0xFFF3EFFB)),
         contentAlignment = Alignment.Center
     ) {
+
+        val top = GameCatalog.items.firstOrNull { it.id == save.wear["top"] }
+        val wear = if (save.wear["abajo"] == null && top?.label?.startsWith("Polera") == true)
+            save.wear + ("abajo" to "pant1") else save.wear
+
         LayerOrder.forEach { group ->
             // Apariencia sin elegir: se usa la primera. Ropa sin elegir: nada.
             val item = (GameCatalog.looks + GameCatalog.items)

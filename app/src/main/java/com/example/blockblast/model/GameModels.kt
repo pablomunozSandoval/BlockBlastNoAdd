@@ -76,14 +76,15 @@ object GameCatalog {
         ClothingItem("polArcoiris", "top", "Polera arcoíris", Color(0xFFB39DDB), R.drawable.cloth_rainbow_tee),
         ClothingItem("pant1", "abajo", "Pantalón 1", Color(0xFF5C85B8), R.drawable.pants_1),
         ClothingItem("pant2", "abajo", "Pantalón 2", Color(0xFF7C52C7), R.drawable.pants_2),
-        ClothingItem("dress1", "top", "Vestido nuevo 1", Color(0xFFFF8FAB), R.drawable.dress_1),
-        ClothingItem("dress2", "top", "Vestido nuevo 2", Color(0xFF9B6BFF), R.drawable.dress_2),
         ClothingItem("zap1", "pies", "Zapatillas estrella", Color(0xFFFFC1DA), R.drawable.shoes_1),
         ClothingItem("zap2", "pies", "Zapatillas celestes", Color(0xFF6EC6FF), R.drawable.shoes_2),
         ClothingItem("zap3", "pies", "Zapatillas arcoíris", Color(0xFF9B6BFF), R.drawable.shoes_3),
         ClothingItem("zap4", "pies", "Zapatillas altas", Color(0xFF55506A), R.drawable.shoes_4),
         ClothingItem("gorroNegro", "hair", "Gorro negro", Color(0xFF3B3B3F), R.drawable.hat_kuro),
-        ClothingItem("gorroBlanco", "hair", "Gorro blanco", Color(0xFFBFE6FF), R.drawable.hat_cina)
+        // ...la prenda anterior, terminada en coma
+        ClothingItem("gorroNegro", "cabeza", "Gorro negro", Color(0xFF3B3B3F), R.drawable.hat_kuro),
+        ClothingItem("gorroBlanco", "cabeza", "Gorro blanco", Color(0xFFBFE6FF), R.drawable.hat_cina)
+       // <- aquí se cierra items
     )
 
     private fun look(id: String, group: String, label: String, @DrawableRes res: Int) =

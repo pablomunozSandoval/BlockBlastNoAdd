@@ -39,8 +39,9 @@ internal fun ClosetContent(
     onToggleWear: (ClothingItem) -> Unit,
     onSelectWho: (String) -> Unit
 ) {
+    val grupos = mapOf("ropa" to "top", "abajo" to "abajo", "pies" to "pies", "cabeza" to "cabeza")
     var category by rememberSaveable { mutableStateOf("ropa") }
-    val categories = listOf("ropa" to "Ropa", "pies" to "Zapatos") +
+    val categories = listOf("ropa" to "Ropa", "abajo" to "Pantalones", "pies" to "Zapatos", "cabeza" to "Gorros") +
             listOf("base" to "Base", "eyes" to "Ojos", "mouth" to "Boca", "hair" to "Peinado")
                 .filter { (group, _) -> GameCatalog.looks.any { it.group == group } }
 
@@ -66,10 +67,9 @@ internal fun ClosetContent(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth().weight(1f)
         ) {
-            if (category == "ropa" || category == "pies") {
+            if (category in grupos) {
                 val prendas = GameCatalog.items.filter {
-                    (it.group == "pies") == (category == "pies")
-                }
+                    it.group == grupos[category] }
                 items(prendas) { item ->
                     ClothingCard(
                         item = item,
