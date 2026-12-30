@@ -1,5 +1,6 @@
 package com.example.blockblast
 
+import android.media.AudioManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,17 +14,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.example.blockblast.audio.SoundEffects
 import com.example.blockblast.data.GameStorage
 import com.example.blockblast.ui.GameScreen
-import com.example.blockblast.ui.theme.BlockBlastTheme
-import com.example.blockblast.ui.theme.DollView
-import com.example.blockblast.ui.theme.SkinId
+import com.example.blockblast.ui.theme.theme.BlockBlastTheme
+import com.example.blockblast.ui.theme.wardrobe.DollView
+import com.example.blockblast.ui.theme.theme.SkinId
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            SoundEffects.init(this)
+            volumeControlStream = AudioManager.STREAM_MUSIC
             var skinId by remember { mutableStateOf(SkinId.CINNAMOROLL) }
             val cycleSkin: () -> Unit = {
                 val all = SkinId.entries

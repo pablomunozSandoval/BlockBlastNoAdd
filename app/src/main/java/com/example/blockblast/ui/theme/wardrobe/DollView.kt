@@ -1,4 +1,4 @@
-package com.example.blockblast.ui.theme
+package com.example.blockblast.ui.theme.wardrobe
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
@@ -26,8 +26,6 @@ import androidx.compose.ui.unit.dp
 import com.example.blockblast.model.ClothingItem
 import com.example.blockblast.model.GameCatalog
 import com.example.blockblast.model.GameSave
-import kotlin.collections.get
-import kotlin.text.get
 
 private val LayerOrder = listOf("extra", "abajo", "top", "pies", "cabeza")
 

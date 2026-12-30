@@ -1,4 +1,4 @@
-package com.example.blockblast.ui.theme
+package com.example.blockblast.ui.theme.theme
 
 import androidx.compose.ui.graphics.Color
 
